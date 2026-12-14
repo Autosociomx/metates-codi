@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taquería Los Metates · Pide y paga con CoDi</title>
+<meta name="description" content="Arme su pedido y páguelo con CoDi desde la app de su banco. El pedido se confirma solo cuando llega el pago.">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="marca"><div class="logo">LM</div><div><h1>Taquería Los Metates</h1><small>Pida aquí y pague con CoDi desde su banco</small></div></header>
+<main>
+  <div class="pasos"><span data-p="1" class="activo">1. Elija</span><span data-p="2">2. Sus datos</span><span data-p="3">3. Pague</span><span data-p="4">4. Listo</span></div>
+  <div id="avisoModo" class="aviso oculto"></div>
+
+  <section id="paso1">
+    <div class="cats" id="cats"></div>
+    <div id="lista"></div>
+  </section>
+
+  <section id="paso2" class="oculto">
+    <div class="tarjeta"><h3 style="margin-top:0">Su pedido</h3><div id="resumen"></div></div>
+    <div class="tarjeta">
+      <label for="nombre">Nombre</label><input id="nombre" autocomplete="name" maxlength="60">
+      <label for="telefono">Teléfono celular (10 dígitos)</label><input id="telefono" inputmode="numeric" autocomplete="tel" maxlength="14">
+      <label>Entrega</label>
+      <div class="chips" id="entrega"><button data-v="recoger" class="sel">Paso a recoger</button><button data-v="domicilio">A domicilio</button></div>
+      <label for="notas">Notas para la cocina (opcional)</label><textarea id="notas" rows="2" maxlength="200"></textarea>
+      <label>¿Cómo quiere pagar?</label>
+      <div class="chips" id="metodo"><button data-v="qr" class="sel">Escanear un QR</button><button data-v="notificacion">Recibir el cobro en mi app bancaria</button></div>
+      <p id="ayudaMetodo" style="font-size:.84rem;color:var(--gris)"></p>
+      <div class="fila"><button id="volver1">← Seguir pidiendo</button><button class="prim" id="pagar">Pagar con CoDi</button></div>
+      <p id="error2" class="aviso oculto"></p>
+    </div>
+  </section>
+
+  <section id="paso3" class="oculto">
+    <div class="tarjeta">
+      <div class="estado espera" id="estado3"><span class="punto"></span><span>Esperando su pago…</span></div>
+      <p class="grande" id="monto3"></p>
+      <div id="zonaQr" class="oculto">
+        <p style="text-align:center;margin:0">Abra la app de su banco, elija <b>CoDi</b> o <b>Pagar con QR</b> y escanee:</p>
+        <div class="qr" id="qr"></div>
+      </div>
+      <div id="zonaPush" class="oculto">
+        <p style="text-align:center">Le enviamos el cobro a la app bancaria del celular <b id="tel3"></b>. Ábrala y acepte el pago.</p>
+      </div>
+      <p style="font-size:.85rem;color:var(--gris);text-align:center">Pedido <b id="folio3"></b> · Concepto: «Los Metates pedido <span id="folio3b"></span>» · Vence a las <span id="vence3"></span></p>
+      <p style="font-size:.85rem;color:var(--gris);text-align:center">No cierre esta página: se actualiza sola en cuanto el banco confirma.</p>
+      <div id="zonaSim" class="oculto" style="text-align:center"><button id="simular">Simular el pago (solo en pruebas)</button></div>
+    </div>
+  </section>
+
+  <section id="paso4" class="oculto">
+    <div class="tarjeta">
+      <div class="estado ok"><span>✓</span><span>Pago recibido. Su pedido ya está en la cocina.</span></div>
+      <p class="grande" id="folio4"></p>
+      <div id="detalle4"></div>
+      <p style="font-size:.85rem;color:var(--gris)">El pago llegó por CoDi y se confirmó solo, sin que nadie revisara el banco.</p>
+      <button id="otro">Hacer otro pedido</button>
+    </div>
+  </section>
+</main>
+<div class="barra oculto" id="barra"><span id="barraTxt"></span><button id="verPedido">Ver mi pedido →</button></div>
+<footer class="pie">Demo del Hackatón México 2026 · Hecha por Autosocio para Taquería Los Metates · Cobros con el API CoDi de pey</footer>
+<script type="module" src="cliente.js"></script>
+</body>
+</html>

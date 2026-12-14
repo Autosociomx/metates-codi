@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caja · Los Metates · Pedidos pagados con CoDi</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="marca"><div class="logo">LM</div><div><h1>Caja · Pedidos en línea</h1><small>Los pagos CoDi se confirman solos; nadie tiene que revisar el banco</small></div></header>
+<main style="max-width:1100px">
+  <div id="entrar" class="tarjeta" style="max-width:360px;margin:30px auto">
+    <label for="pin">Clave de caja</label><input id="pin" type="password" inputmode="numeric" autocomplete="off">
+    <div class="fila"><span></span><button class="prim" id="btnEntrar">Entrar</button></div>
+    <p id="errPin" class="aviso oculto"></p>
+  </div>
+  <div id="panel" class="oculto">
+    <div id="avisoModo" class="aviso oculto"></div>
+    <div class="fila" style="margin:0 0 12px"><b id="resumen"></b><span style="font-size:.8rem;color:var(--gris)" id="hora"></span></div>
+    <div class="caja-grid" id="pedidos"></div>
+  </div>
+</main>
+<footer class="pie">Demo del Hackatón México 2026 · Hecha por Autosocio para Taquería Los Metates</footer>
+<script type="module" src="caja.js"></script>
+</body>
+</html>
