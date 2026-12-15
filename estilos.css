@@ -35,3 +35,5 @@ footer.pie{max-width:760px;margin:24px auto;padding:0 16px 24px;color:var(--gris
 .insignia{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:800}
 .insignia.pagado{background:var(--verde);color:#fff}.insignia.esperando_pago{background:var(--maiz);color:var(--cafe)}.insignia.vencido,.insignia.pago_incompleto{background:#fde7e5;color:var(--rojo2)}
 .nuevo{animation:brillo 2s 3}@keyframes brillo{50%{box-shadow:0 0 0 6px #1f7a3a55}}
+
+#domicilio{border-top:1px dashed var(--borde);margin-top:10px;padding-top:2px}

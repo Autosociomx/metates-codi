@@ -29,7 +29,7 @@ async function cargar() {
       <p style="margin:6px 0;font-size:.9rem" class="cli"></p><div class="items"></div><div class="total"><span>Total</span><span>${pesos(p.total)}</span></div>
       <p style="font-size:.8rem;color:var(--gris);margin:6px 0 0" class="pago"></p><p class="aviso alerta oculto" style="margin-top:8px"></p>`;
     t.querySelector('.f').textContent = `LM-${p.folio} · ${hora(p.creadoEn)}`;
-    t.querySelector('.cli').textContent = `${p.nombre} · ${p.telefono} · ${p.entrega === 'domicilio' ? 'A domicilio' : 'Pasa a recoger'}${p.notas ? ' · Nota: ' + p.notas : ''}`;
+    t.querySelector('.cli').textContent = `${p.nombre} · ${p.telefono} · ${p.entrega === 'domicilio' ? 'A domicilio' : 'Pasa a recoger'}${p.notas ? ' · Nota: ' + p.notas : ''}${p.domicilio ? ` · Domicilio: ${p.domicilio.calleNumero}, ${p.domicilio.colonia}${p.domicilio.referencia ? ' (' + p.domicilio.referencia + ')' : ''}` : ''}`;
     for (const r of p.renglones) { const x = document.createElement('div'); x.className = 'renglon'; x.innerHTML = '<div><b></b><small></small></div><span></span>'; x.querySelector('b').textContent = `${r.cantidad} × ${r.nombre}`; x.querySelector('small').textContent = r.descripcion.join(' · '); x.querySelector('span').textContent = pesos(r.importe); t.querySelector('.items').append(x); }
     const ult = p.pagos?.at(-1);
     t.querySelector('.pago').textContent = p.estado === 'pagado' ? `Pagado por CoDi ${pesos(p.montoCobrado)} a las ${hora(p.pagadoEn)}${ult?.transactionId ? ' · movimiento ' + ult.transactionId : ''}` : `Cobro CoDi por ${pesos(p.montoCobrado)} (${p.cobro?.tipo === 'qr' ? 'QR' : 'notificación al celular'})`;

@@ -104,7 +104,12 @@ function ayudaMetodo() {
 
 async function pagar() {
   const err = $('#error2'); err.classList.add('oculto');
-  const cuerpo = { nombre: $('#nombre').value, telefono: $('#telefono').value, entrega, notas: $('#notas').value, metodo, carrito };
+  let domicilio = null;
+  if (entrega === 'domicilio') {
+    domicilio = { calleNumero: $('#domCalle').value.trim(), colonia: $('#domColonia').value.trim(), referencia: $('#domReferencia').value.trim() };
+    if (!domicilio.calleNumero || !domicilio.colonia) { err.textContent = 'Para la entrega a domicilio, escriba la calle y número y la colonia.'; err.classList.remove('oculto'); return; }
+  }
+  const cuerpo = { nombre: $('#nombre').value, telefono: $('#telefono').value, entrega, domicilio, notas: $('#notas').value, metodo, carrito };
   $('#pagar').disabled = true; $('#pagar').textContent = 'Generando cobro…';
   try {
     const r = await fetch(API + '/pedidos', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) });
@@ -151,7 +156,7 @@ async function iniciar() {
   pintarCarta(); pintarBarra();
   if (esCelular) { metodo = 'notificacion'; document.querySelectorAll('#metodo button').forEach(b => b.classList.toggle('sel', b.dataset.v === metodo)); }
   ayudaMetodo();
-  grupo('#entrega', v => entrega = v); grupo('#metodo', v => { metodo = v; ayudaMetodo(); });
+  grupo('#entrega', v => { entrega = v; $('#domicilio').classList.toggle('oculto', v !== 'domicilio'); }); grupo('#metodo', v => { metodo = v; ayudaMetodo(); });
   $('#verPedido').onclick = () => { pintarResumen(); paso(2); };
   $('#volver1').onclick = () => paso(1);
   $('#pagar').onclick = pagar;

@@ -24,6 +24,11 @@
       <label for="telefono">Teléfono celular (10 dígitos)</label><input id="telefono" inputmode="numeric" autocomplete="tel" maxlength="14">
       <label>Entrega</label>
       <div class="chips" id="entrega"><button data-v="recoger" class="sel">Paso a recoger</button><button data-v="domicilio">A domicilio</button></div>
+      <div id="domicilio" class="oculto">
+        <label for="domCalle">Calle y número</label><input id="domCalle" autocomplete="address-line1" maxlength="120">
+        <label for="domColonia">Colonia</label><input id="domColonia" autocomplete="address-line2" maxlength="80">
+        <label for="domReferencia">Referencia / entre calles (opcional)</label><input id="domReferencia" maxlength="160">
+      </div>
       <label for="notas">Notas para la cocina (opcional)</label><textarea id="notas" rows="2" maxlength="200"></textarea>
       <label>¿Cómo quiere pagar?</label>
       <div class="chips" id="metodo"><button data-v="qr" class="sel">Escanear un QR</button><button data-v="notificacion">Recibir el cobro en mi app bancaria</button></div>
