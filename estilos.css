@@ -37,3 +37,4 @@ footer.pie{max-width:760px;margin:24px auto;padding:0 16px 24px;color:var(--gris
 .nuevo{animation:brillo 2s 3}@keyframes brillo{50%{box-shadow:0 0 0 6px #1f7a3a55}}
 
 #domicilio{border-top:1px dashed var(--borde);margin-top:10px;padding-top:2px}
+.vinculo{margin:0 0 10px;font-size:.84rem;text-align:right}.vinculo a,footer.pie a{color:var(--rojo2)}
