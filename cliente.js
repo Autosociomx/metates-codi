@@ -102,12 +102,37 @@ function ayudaMetodo() {
     : 'Le llegará una notificación de CoDi a la app bancaria ligada a su número celular. Solo tiene que aceptarla.';
 }
 
+// Confirmación visual de la dirección: mapa incrustado sin llave de API. Solo se crea al tocar el botón.
+// No bloquea el pago: es una ayuda para que el cliente detecte errores de captura.
+const MSG_DOMICILIO = 'Para la entrega a domicilio, escriba la calle y número y la colonia.';
+const sinAcentos = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function consultaMapa(calle, colonia) {
+  const escrito = sinAcentos(calle + ' ' + colonia), partes = [calle, colonia];
+  if (!/\btepic\b/.test(escrito)) partes.push('Tepic');
+  if (!/\bnayarit\b/.test(escrito)) partes.push('Nayarit');
+  return partes.join(', ');
+}
+function limpiarMapa() { const z = $('#mapaZona'); z.replaceChildren(); z.classList.add('oculto'); }
+function confirmarMapa() {
+  const err = $('#error2'); err.classList.add('oculto');
+  const calle = $('#domCalle').value.trim().replace(/\s+/g, ' '), colonia = $('#domColonia').value.trim().replace(/\s+/g, ' ');
+  if (!calle || !colonia) { limpiarMapa(); err.textContent = MSG_DOMICILIO; err.classList.remove('oculto'); err.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+  const q = encodeURIComponent(consultaMapa(calle, colonia));
+  const marco = document.createElement('iframe');
+  marco.title = 'Mapa de la ubicación de entrega'; marco.referrerPolicy = 'no-referrer'; marco.width = '100%'; marco.height = '260';
+  marco.src = 'https://maps.google.com/maps?q=' + q + '&output=embed';
+  const enlace = document.createElement('a');
+  enlace.href = 'https://www.google.com/maps/search/?api=1&query=' + q; enlace.target = '_blank'; enlace.rel = 'noopener'; enlace.textContent = 'Abrir en Google Maps';
+  const pie = document.createElement('p'); pie.className = 'mapa-pie'; pie.append('¿Es aquí tu ubicación? ', enlace);
+  const zona = $('#mapaZona'); zona.replaceChildren(marco, pie); zona.classList.remove('oculto');
+}
+
 async function pagar() {
   const err = $('#error2'); err.classList.add('oculto');
   let domicilio = null;
   if (entrega === 'domicilio') {
     domicilio = { calleNumero: $('#domCalle').value.trim(), colonia: $('#domColonia').value.trim(), referencia: $('#domReferencia').value.trim() };
-    if (!domicilio.calleNumero || !domicilio.colonia) { err.textContent = 'Para la entrega a domicilio, escriba la calle y número y la colonia.'; err.classList.remove('oculto'); return; }
+    if (!domicilio.calleNumero || !domicilio.colonia) { err.textContent = MSG_DOMICILIO; err.classList.remove('oculto'); return; }
   }
   const cuerpo = { nombre: $('#nombre').value, telefono: $('#telefono').value, entrega, domicilio, notas: $('#notas').value, metodo, carrito };
   $('#pagar').disabled = true; $('#pagar').textContent = 'Generando cobro…';
@@ -156,7 +181,8 @@ async function iniciar() {
   pintarCarta(); pintarBarra();
   if (esCelular) { metodo = 'notificacion'; document.querySelectorAll('#metodo button').forEach(b => b.classList.toggle('sel', b.dataset.v === metodo)); }
   ayudaMetodo();
-  grupo('#entrega', v => { entrega = v; $('#domicilio').classList.toggle('oculto', v !== 'domicilio'); }); grupo('#metodo', v => { metodo = v; ayudaMetodo(); });
+  grupo('#entrega', v => { entrega = v; $('#domicilio').classList.toggle('oculto', v !== 'domicilio'); if (v !== 'domicilio') limpiarMapa(); });
+  $('#confirmarMapa').onclick = confirmarMapa; ['#domCalle', '#domColonia'].forEach(s => $(s).addEventListener('input', limpiarMapa)); grupo('#metodo', v => { metodo = v; ayudaMetodo(); });
   $('#verPedido').onclick = () => { pintarResumen(); paso(2); };
   $('#volver1').onclick = () => paso(1);
   $('#pagar').onclick = pagar;

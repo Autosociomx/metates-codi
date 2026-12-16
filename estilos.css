@@ -38,3 +38,5 @@ footer.pie{max-width:760px;margin:24px auto;padding:0 16px 24px;color:var(--gris
 
 #domicilio{border-top:1px dashed var(--borde);margin-top:10px;padding-top:2px}
 .vinculo{margin:0 0 10px;font-size:.84rem;text-align:right}.vinculo a,footer.pie a{color:var(--rojo2)}
+#confirmarMapa{margin-top:12px}#mapaZona{margin-top:10px}#mapaZona iframe{display:block;width:100%;height:260px;border:0;border-radius:10px;background:#f7efe3}
+.mapa-pie{margin:8px 0 0;font-size:.9rem}.mapa-pie a{color:var(--rojo2);font-weight:700}
